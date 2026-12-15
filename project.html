@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Sevillana&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <h1 class="title">~ I and I ~</h1>
+    <p class="text">Welcome to I and I, created to make your invoice issuing process easier. </p>
+
+    <form id="formulario">
+        <h3>Type the buyer's full name:</h3>
+        <input id="buyerName">
+
+        <h3>Enter the buyer's CNPJ:</h3>
+        <input id="buyerCNPJ">
+
+        <hr>
+
+        <h3>Type the seller's name:</h3>
+        <input id="sellerName">
+
+        <h3>Enter the seller's CNPJ:</h3>
+        <input id="sellerCNPJ">
+
+        <hr>
+
+        <h3>Amount of different services</h3>
+        <input id="amount">
+        <br>
+        <button type="submit" id="button">Send form</button>
+
+    </form>
+    <form id="form"></form>
+    <script>
+     let form=document.getElementById("form");
+
+     let nomeComprador=document.getElementById("buyerName");
+     let cnpjComprador=document.getElementById("buyerCNPJ");
+
+     let nomeVendedor=document.getElementById("sellerName");
+     let cnpjVendedor=document.getElementById("sellerCNPJ");
+
+     let quantidade=document.getElementById("amount");
+
+     let buttao=document.getElementById("button")
+
+     let services = []
+
+     buttao.addEventListener("click", (event)=> {
+       event.preventDefault()
+       if(quantidade.value=="" || cnpjVendedor.value=="" ||nomeVendedor.value=="" ||cnpjComprador.value=="" ||nomeComprador.value=="") {
+          console.log("ERRO")
+       }
+       else {
+         if(quantidade.value>0){
+          for (let i=0; i<quantidade.value; i++) {
+             const mensage=document.createElement("h3")
+             mensage.textContent="Type the service name:"
+             form.append(mensage)
+
+             const serviceName=document.createElement("input");
+             serviceName.id="produto"
+             form.append(serviceName);
+
+             const mensage2=document.createElement("h3")
+             mensage2.textContent="Type the service cost:"
+             form.append(mensage2)
+
+             const serviceCost=document.createElement("input");
+             serviceCost.id="custo";
+             form.append(serviceCost);
+
+             const separar=document.createElement("hr")
+             form.append(separar)
+
+          }
+          let custo=document.getElementById("custo")
+          let produto=document.getElementById("produto")
+
+          const buttaon=document.createElement("button")
+          buttaon.type="submit";
+          buttaon.textContent="Send this informations"
+          form.append(buttaon)
+
+          buttaon.addEventListener("click",(event)=> {
+            event.preventDefault()
+            services.push({name: produto.value, cost: custo.value})
+            console.log(services)
+          })
+       }
+     }
+  })
+
+    </script>
+</body>
+</html>
